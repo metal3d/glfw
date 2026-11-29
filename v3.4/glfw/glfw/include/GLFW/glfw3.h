@@ -6561,6 +6561,11 @@ GLFWAPI void glfwWaylandResizeWindow(GLFWwindow* handle, int edges);
 GLFWAPI void glfwWaylandSetWindowGeometry(GLFWwindow* handle, int x, int y, int width, int height);
 GLFWAPI void glfwWaylandSetInputRegion(GLFWwindow* handle, int x, int y, int width, int height);
 
+
+/* Fyne extension: bitmask of the edges the window is tiled against
+ * (1 top, 2 bottom, 4 left, 8 right). Zero when the window is floating. */
+GLFWAPI int glfwWaylandTiledEdges(GLFWwindow* handle);
+
 #ifdef __cplusplus
 }
 #endif

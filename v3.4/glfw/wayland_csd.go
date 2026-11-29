@@ -33,6 +33,20 @@ func (w *Window) RequestWindowResize(edges int) {
 	C.glfwWaylandResizeWindow(w.data, C.int(edges))
 }
 
+// Tiled edges, matching the xdg_toplevel values.
+const (
+	TiledEdgeTop    = 1
+	TiledEdgeBottom = 2
+	TiledEdgeLeft   = 4
+	TiledEdgeRight  = 8
+)
+
+// TiledEdges returns the edges the window is tiled against (a bitwise OR of
+// the TiledEdge constants), or 0 when the window is floating. Wayland only.
+func (w *Window) TiledEdges() int {
+	return int(C.glfwWaylandTiledEdges(w.data))
+}
+
 // SetWindowGeometry tells the compositor which part of the surface is the
 // visible window. Coordinates are surface-local pixels. Wayland only.
 func (w *Window) SetWindowGeometry(x, y, width, height int) {
